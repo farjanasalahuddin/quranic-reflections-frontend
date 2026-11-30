@@ -1,0 +1,93 @@
+@if (!chatOpen) {
+  <button class="chat-fab" (click)="toggleChat()" aria-label="Ask Quran">
+    <ion-icon name="sparkles-outline"></ion-icon>
+  </button>
+}
+
+<div class="chat-drawer" [class.collapsed]="!chatOpen">
+  @if (!chatOpen) {
+    <button class="chat-tab" (click)="toggleChat()" aria-label="Open Ask Quran">
+      <span>Ask Quran</span>
+    </button>
+  }
+  <div class="chat-header">
+    <span *ngIf="chatOpen">Ask Quran</span>
+
+    <ion-button fill="clear" size="small" (click)="toggleChat()">
+      <ion-icon class="desktop-only" [name]="chatOpen ? 'chevron-forward' : 'chevron-back'" color="tertiary"></ion-icon>
+      <ion-icon class="mobile-only" name="close-outline" color="tertiary"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="chat-body pa3" *ngIf="chatOpen">
+    <!-- Chat Messages -->
+
+    <div class="messages">
+
+      <div *ngFor="let message of messages" class="message mb2"
+        [ngClass]="{
+          'user-message': message.role === 'user',
+          'assistant-message': message.role === 'assistant'
+        }"
+      >
+          <div class="message-label pb2">
+            {{ message.role === 'user' ? 'You' : 'Quranic Assistant' }}
+          </div>
+  
+          <div class="message-bubble">
+            <!-- {{ message.displayContent ?? message.content }} -->
+            <div *ngIf="message.role === 'assistant'; else plainText"
+                  class="markdown"
+                  [innerHTML]="message.content | markdown"></div>
+            <ng-template #plainText>{{ message.displayContent ?? message.content }}</ng-template>
+            <p *ngIf="message.references.length" class="f7">
+              <span>Sources: </span>
+              <br>
+              <ng-container *ngFor="let ref of message.references; let last = last">
+                <a
+                    [href]="ref.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link underline-hover pointer">
+                    {{ prettifySourceName(ref) }} <ion-icon name="open-outline"></ion-icon>
+                </a>
+                <span *ngIf="!last"> | </span>
+              </ng-container>
+            </p>
+          </div>
+      </div>
+  
+      <div *ngIf="loading" class="message assistant-message">
+          <div class="message-label">Quranic Assistant</div>
+          <div class="message-bubble">
+            Thinking...
+          </div>
+      </div>
+  
+    </div>
+  
+    <ion-text color="danger" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+    </ion-text>
+  
+  
+    <div class="input-area pv2">
+
+        <ion-toggle (ionChange)="onToggle($event)" color="tertiary" [checked]=includeHadith (ionChange)="includeHadith = $event.detail.checked" class="message-label pb2">Include hadith & tafsir</ion-toggle>
+
+        <ion-textarea
+          [(ngModel)]="userInput"
+          placeholder="Ask something..."
+          (keydown.enter)="sendMessage()"
+          autoGrow="true"
+          rows="2"
+          fill="outline">
+  
+          <ion-button slot="end" color="tertiary" (click)="sendMessage()" [disabled]="loading || !userInput.trim()" aria-label="Send message">
+            <ion-icon name="send"></ion-icon>
+          </ion-button>
+        </ion-textarea>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,96 @@
+.circle-btn {
+    --border-radius: 50%;
+    --border-width: 1px;
+    width: 30px;
+    height: 30px;
+    --padding-start: 0px;
+    --padding-end: 0px;
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  ion-title.title-large {
+    font-size: 30px;
+  }
+
+.surah-header {
+    text-align: center;
+    padding: 2rem 1.5rem 1.75rem;
+    margin: 1rem 10px 2rem; /* 10px matches the ion-card side margins */
+    border-radius: 28px 28px 16px 16px;
+    background: linear-gradient(
+        180deg,
+        rgba(212, 170, 110, 0.10) 0%,
+        rgba(212, 170, 110, 0.02) 100%
+    );
+    border: 1px solid rgba(212, 170, 110, 0.25);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.surah-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+    margin: 0 0 0.75rem;
+}
+
+.surah-name-ar {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--ion-color-tertiary);
+    margin: 0;
+}
+
+.surah-name-en {
+    font-family: var(--app-font-heading);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--app-text);
+    margin: 0.25rem 0 0;
+}
+
+.surah-translation {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--app-text-muted);
+    margin: 0.25rem 0 0;
+}
+
+.bismillah {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: 1.6rem;
+    line-height: 2;
+    color: var(--app-text);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(212, 170, 110, 0.2);
+}
+
+.query-info-chips{
+    opacity: 0.7;
+    margin: 0rem 0rem 0.5rem 1rem;
+}
+
+.main-content {
+    margin-right: 50px;
+    transition: margin-right 0.3s ease;
+
+    &.chat-open {
+        margin-right: 350px;
+    }
+}
+
+@media screen and (max-width: 60em) {
+    .main-content,
+    .main-content.chat-open {
+        margin-right: 0;
+    }
+}

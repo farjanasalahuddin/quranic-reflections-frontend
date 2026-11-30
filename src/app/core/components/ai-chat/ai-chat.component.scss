@@ -1,0 +1,228 @@
+.chat-drawer {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    margin-top: 3rem;
+
+    position: fixed;
+    top: 94px;
+    right: 0;
+    bottom: 0px;
+    z-index: 1000;
+
+    /* glass, same family as the ayah cards */
+    background: rgba(26, 18, 34, 0.75);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-top-color: rgba(255, 255, 255, 0.16);
+    border-radius: 20px 0px 0px 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  
+  
+.chat-drawer.collapsed {
+    width: 50px;
+}
+
+.chat-tab {
+    position: absolute;
+    right: 100%;                 // sits just outside the strip's left edge
+    top: 72px;                   // just below the chevron header, adjust to taste
+    margin-right: -1px;          // overlaps the strip's border so they join into one shape
+
+    writing-mode: vertical-rl;   // text runs top to bottom
+    padding: 0.9rem 0.45rem;
+
+    background: rgba(26, 18, 34, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -6px 6px 20px rgba(0, 0, 0, 0.35);
+
+    color: var(--ion-color-tertiary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        color: var(--app-gold-soft);
+        transform: translateX(-2px);
+    }
+
+    span {
+        display: inline-block;      // transform doesn't apply to plain inline elements
+        transform: rotate(180deg);  // text reads bottom to top; the tab box stays put
+    }
+}
+
+  
+.chat-header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 0px 0px 16px;
+    border-bottom: 1px solid var(--ion-color-secondary-tint);
+    color: var(--ion-color-tertiary);
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+  
+.chat-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+}
+  
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 16px;
+}
+  
+.message {
+    margin-bottom: 28px;
+}
+
+
+.message-label {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+
+.message-bubble {
+    padding: 12px 14px;
+    border-radius: 14px;
+    white-space: pre-wrap;
+    line-height: 1.4;
+}
+
+  
+.user-message {
+    text-align: right;
+  
+    .message-bubble {
+      background: var(--ion-color-secondary);
+      color: #ccc;
+      margin-left: auto;
+    //   max-width: 60%;
+    }
+  }
+
+  
+.assistant-message {
+    text-align: left;
+  
+    .message-bubble {
+      background: var(--ion-color-primary);
+      color: #aaa;
+      margin-right: auto;
+      max-width: 90%;
+    }
+}
+
+.assistant-message .message-bubble {
+    white-space: normal;
+}
+
+:host ::ng-deep .markdown {
+    line-height: 1.6;
+
+    p {
+        margin: 0 0 0.75rem;
+    }
+
+    strong {
+        color: var(--ion-color-tertiary);
+        font-weight: 400;
+    }
+
+    h3 {
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--ion-color-tertiary);
+        margin: 1.25rem 0 0.4rem;
+        letter-spacing: 0.02em;
+    }
+
+    h3:first-child {
+        margin-top: 0;
+    }
+
+    ol, ul {
+        padding-left: 1.25rem;
+        margin: 0 0 0.75rem;
+    }
+
+    li {
+        margin-bottom: 0.5rem;
+    }
+
+    a {
+        color: var(--ion-color-tertiary);
+    }
+}
+
+
+
+  ion-textarea {
+    --color: #ccc;
+  }
+  
+.chat-fab,
+.mobile-only {
+    display: none;
+}
+
+@media screen and (max-width: 60em) {
+    .desktop-only { display: none; }
+    .mobile-only  { display: inline-block; }
+
+    // closed: hide the 50px strip and show the floating button instead
+    .chat-drawer.collapsed {
+        display: none;
+    }
+
+    // open: full screen
+    .chat-drawer {
+        inset: 0;
+        // top: 0;
+        width: 100%;
+        // height: 100dvh;      // dvh follows the mobile keyboard and URL bar
+        // margin-top: 0;
+        border-radius: 0;
+        border: none;
+        // background: rgba(10, 6, 16, 0.96);
+        // padding-top: env(safe-area-inset-top);
+        // padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .chat-fab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        z-index: 1000;
+        width: 56px;
+        height: 56px;
+        border: none;
+        border-radius: 50%;
+        background: var(--app-gold-gradient);
+        color: var(--ion-color-tertiary-contrast);
+        font-size: 26px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+    }
+}

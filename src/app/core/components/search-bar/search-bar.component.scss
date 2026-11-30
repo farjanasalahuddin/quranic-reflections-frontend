@@ -1,0 +1,119 @@
+:host {
+  width: 50%; /* Sets a fixed width */
+  display: block; /* Important for width to apply correctly */
+}
+
+#search-bar {
+    line-height: 2.5rem;
+    background: var(--ion-color-search-bar);
+    // backdrop-filter: blur(20px) saturate(140%);
+    // -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-top-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* gold glow while typing */
+#search-bar:focus-within {
+    border-color: rgba(212, 170, 110, 0.45);
+    box-shadow:
+        0 0 0 3px rgba(212, 170, 110, 0.12),
+        0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* dropdown rows: transparent so the glass shows through */
+.search-bar-bg {
+    --background: transparent;
+    background-color: transparent !important;
+}
+
+// ion-item-divider.search-bar-bg:hover {
+//     --background: rgba(255, 255, 255, 0.05);
+// }
+
+ion-item-divider {
+    --background: transparent;
+    --color: var(--app-text);
+    border-bottom: none;
+    // border-radius: 8px;
+    transition: background 0.15s ease;
+    transition: box-shadow 0.15s ease;
+}
+
+// ion-item-divider:hover {
+//     --background: rgba(255, 255, 255, 0.05);
+// }
+
+ion-item-divider:hover {
+    box-shadow: inset 2px 0 0 var(--ion-color-tertiary);
+}
+
+ion-item-divider:hover .search-label {
+    color: var(--ion-color-tertiary) !important;
+}
+
+#search-bar-icon{
+    // float: right;
+    font-size: 1.5rem;
+}
+
+.collapsed-search-bar{
+    height: 40px;
+}
+
+.expanded-search-bar{
+    height: 300px;
+}
+
+// .search-bar-bg{
+//   background-color: var(--ion-color-search-bar) !important;
+// }
+
+.ripple-parent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    position: relative;
+    overflow: hidden;
+  
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  
+    user-select: none;
+  }
+  
+  .rounded-rectangle {
+    width: 150px;
+    height: 50px;
+    border-radius: 8px;
+  }
+
+  .rounded {
+    width: 150px;
+    height: 35px;
+    border-radius: 30px;
+  }
+  
+  .search-label{
+    color: var(--app-text) !important;
+    transition: color 0.15s ease;
+    flex: 1;
+  }
+
+  #searchSurahs {
+    max-height: 300px;
+    overflow: scroll;
+    position: relative;
+  }
+
+  .querymode-btn {
+    // --border-radius: 50%;
+    --border-width: 1px;
+    // width: 40px;
+    height: 40px;
+    --padding-start: 20px;
+    --padding-end: 20px;
+    margin-left: 5px;
+    margin-right: 5px;
+  }

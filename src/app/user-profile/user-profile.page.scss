@@ -1,0 +1,21 @@
+ion-list {
+    background: transparent;
+}
+
+ion-item {
+    --background: transparent;
+}
+
+.country-code-selection{
+    width: 14%;
+}
+
+.country-code-display{
+    width: 50%;
+}
+
+.country-select{
+    width: 50%;
+    max-width: 50%;
+    flex-shrink: 0;
+}

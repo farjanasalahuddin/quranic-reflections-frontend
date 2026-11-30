@@ -1,0 +1,30 @@
+ion-input {
+    font-size: 14px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    min-height: 20px;
+}
+
+ion-datetime-button {
+    display: block;
+    width: 100%;
+    min-width: 200px;
+}
+
+ion-datetime-button {
+    --color: red;
+  }
+
+.country-code-selection{
+    width: 14%;
+}
+
+.country-code-display{
+    width: 50%;
+}
+
+.country-select{
+    width: 40%;
+    max-width: 40%;
+    flex-shrink: 0;
+}

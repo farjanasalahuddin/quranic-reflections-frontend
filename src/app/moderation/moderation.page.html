@@ -1,0 +1,81 @@
+<app-header></app-header>
+
+<!-- <ion-content [fullscreen]="true" color="primary"> -->
+<ion-content [fullscreen]="true" class="gradient-bg">
+  <header class="page-heading w-60 center">
+    <p>Review flagged reflections</p>
+    <h1>Moderation</h1>
+  </header>
+
+  <div class="w-60 center mb4">
+    <ion-segment [value]="queue" (ionChange)="changeQueue($event.detail.value)" color="tertiary">
+      <ion-segment-button value="reported">
+        <ion-label>Reported</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="unpublished">
+        <ion-label>Unpublished</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <div class="page-layout h-100">
+    <div class="main-content">
+        <ng-container *ngIf="storeReflectionReportData$ | async as data">
+
+          <div *ngIf="data.total > 0; else noResults">
+              
+              <!----------------------------------- Report Cards ----------------------------------->
+              <div class="mt-7">
+                <div id="container" class="w-60 center">
+                  <div *ngFor="let report of data.reports">
+                    <app-report-card [report]="report" [queue]="queue"></app-report-card>
+                  </div>
+                </div>
+              </div>
+              <!----------------------------------- Report Cards ----------------------------------->
+          
+
+              <!----------------------------------- Pagination ----------------------------------->
+              <div class="flex justify-center items-center mt3">
+                <!-- Previous -->
+                <ion-button fill="clear" (click)="prevPage()" [disabled]="page === 1">
+                  <ion-icon name="chevron-back-outline" size="large" color="tertiary" class="pr1 pointer grow dim"></ion-icon>
+                </ion-button>
+              
+                <!-- Page Numbers -->
+                <ng-container *ngFor="let p of pages$ | async">
+                  <ion-button
+                      *ngIf="p !== '...'"
+                      fill="{{p === page ? 'solid' : 'outline'}}"
+                      size="small"
+                      (click)="goToPage(p)"
+                      color="tertiary"
+                      class="circle-btn">
+                      {{p}}
+                  </ion-button>
+
+                  <!-- Ellipsis -->
+                <span *ngIf="p === '...'" class="mh2">...</span>
+                </ng-container>
+              
+                <!-- Next -->
+                <ion-button fill="clear" (click)="nextPage()" [disabled]="page === (totalPages$ | async)">
+                  <ion-icon name="chevron-forward-outline" size="large" color="tertiary" class="pr1 pointer grow dim"></ion-icon>
+                </ion-button>
+              </div>
+              <!----------------------------------- Pagination ----------------------------------->
+          </div>
+
+          <ng-template #noResults>
+            <div class="tc gray">
+              {{ queue === 'reported' ? 'No reported reflections to review.' : 'No reflections awaiting publication.' }}
+            </div>
+          </ng-template>
+
+        </ng-container>
+    </div>
+
+
+  </div>
+
+</ion-content>

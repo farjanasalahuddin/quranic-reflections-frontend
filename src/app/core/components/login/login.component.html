@@ -1,0 +1,28 @@
+<ion-img class="w-20 center mt6 mb3" src="../../../../assets/images/qun-logo-bronze.png"></ion-img>
+<ion-text class="center tc">
+    <h1 class="f3">Welcome Back</h1>
+    <p class="f6">Please enter your details to sign in.</p>
+</ion-text>
+@if (registrationSuccess$ | async) {
+  <div class="success f6 center tc green pa2">
+    Registration successful. Please login.
+  </div>
+}
+@if (loginError$ | async; as error) {
+  <div class="error-message f6 center tc red pa2">
+    {{ error }}
+  </div>
+}
+<div class="mv4 w-70 center">
+    <ion-input class="mv2" label="Username" labelPlacement="floating" fill="outline" type="text" [(ngModel)]="username"></ion-input>
+    <ion-input class="mv2" label="Password" labelPlacement="floating" fill="outline" type="password" [(ngModel)]="password"></ion-input>
+</div>
+<ion-button color="tertiary" class="w-70 center" expand="block" (click)="login()" [disabled]="isLoginFormIncomplete">Login</ion-button>
+<div class="mv4 w-70 center flex">
+    <ion-note class="f6 w-50">New Here?
+      <a class="link pointer underline-hover" (click)="selectRegister()">Register an Account</a>
+    </ion-note>
+    <ion-note class="f6 w-50 tr">
+      <a class="link pointer underline-hover" (click)="selectForgotPassword()">Forgot Password?</a>
+    </ion-note>
+</div>

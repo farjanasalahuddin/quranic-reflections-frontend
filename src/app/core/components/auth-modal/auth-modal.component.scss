@@ -1,0 +1,40 @@
+ion-toolbar{
+    --background: transparent;
+    --border-color: transparent;
+}
+
+// #auth-bg{
+//     // background-image: url('../../../../assets/images/quran-03.jpg');
+//     background:
+//     linear-gradient(
+//       rgba(1, 1, 1, 0.5),
+//       rgba(0, 0, 0, 0.5)
+//     ),
+//     url("../../../../assets/images/bg-abstract-01.jpg");
+//     background-position: center top;
+// }
+
+#auth-bg {
+    background:
+        linear-gradient(
+            rgba(10, 6, 16, 0.35),
+            rgba(10, 6, 16, 0.75)
+        ),
+        url("../../../../assets/images/bg-abstract-01.jpg");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
+// .hero {
+//     background:
+//       linear-gradient(
+//         rgba(0, 0, 0, 0.4),
+//         rgba(0, 0, 0, 0.4)
+//       ),
+//       url("bg.jpg");
+  
+//     background-size: cover;
+//     background-position: center;
+//     background-repeat: no-repeat;
+//   }

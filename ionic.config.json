@@ -1,0 +1,7 @@
+{
+  "name": "reflection-frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

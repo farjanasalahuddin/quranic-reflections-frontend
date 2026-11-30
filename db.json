@@ -1,0 +1,223 @@
+{"reflections":
+    [
+        {
+            "id": 1,
+            "text": "What a beautiful connection between two surahs —at the end of Surah Al-Fatiha, we ask Allah for guidance: “Guide us to the straight path…” And then, at the very beginning of Surah Al-Baqarah, Allah answers that prayer by saying: “This is the Book in which there is no doubt—a guidance for those who are mindful of Allah.” SubhanAllah! He is showing us clearly that the people who are truly guided are those who have the qualities of the righteous (the muttaqeen). Allah says about them: “They are the ones who are truly guided by their Lord, and they are the ones who will be successful.",
+            "surahId": 1,
+            "ayahId": 6,
+            "createdById": 1,
+            "createdTimestamp": "2012-04-23T18:25:43.511Z",
+            "updatedTimestamp": "2012-04-23T18:25:43.511Z",
+            "likeCount": 0,
+            "highlightText": "What a beautiful connection between two surahs.",
+            "tags": ["connection", "straight"],
+            "status": "Published",
+            "reviewedBy": 1
+
+        },
+        {
+            "id": 2,
+            "text": "A dua that deserves our attention. This oft-repeated dua, recited at least 17 times a day, deserves our attention every single time we say it. It is the first and single biggest blessing mentioned in the Quran. The one who is guided has everything, even if he appears to have nothing. And the one who is misguided has nothing, even if he appears to have everything. This dua is proof Allah's blessing upon you. ",
+            "surahId": 1,
+            "ayahId": 6,
+            "createdById": 1,
+            "createdTimestamp": "2012-04-23T19:25:43.511Z",
+            "updatedTimestamp": "2012-04-23T19:25:43.511Z",
+            "likeCount": 0,
+            "highlightText": "The one who is guided has everything, even if he appears to have nothing. And the one who is misguided has nothing, even if he appears to have everything",
+            "tags": ["blessing", "misguided"],
+            "status": "Published",
+            "reviewedBy": 1
+
+        },
+        {
+            "id": 3,
+            "text": "What we must retain here is that the Quran has taken a pre-Islamic discriminatory custom that devalued women and reinstated it within a new framework that values women and grants them rights and obligations. By obliging husbands to offer their brides a gift of cash or kind at the conclusion of the marriage contract and specifying that she is and will remain the sole owner of such a gift, the Quran has radically changed the status of women from the owned property of fathers, brothers, uncles, husbands, and in-laws to dignified and independent legal entities with full rights to own property and to dispose of it as they pleased. And all of this was accomplished in an era of a deeply rooted patriarchal culture, a major victory for women’s rights. So, whatever was the value of this gift, high or low, it symbolized a new freedom and respect for women",
+            "surahId": 4,
+            "ayahId": 4,
+            "createdById": 1,
+            "createdTimestamp": "2012-04-23T19:27:43.511Z",
+            "updatedTimestamp": "2012-04-23T19:27:43.511Z",
+            "likeCount": 0,
+            "highlightText": "A pre-Islamic discriminatory custom that devalued women",
+            "tags": ["discriminatory", "women"],
+            "status": "Published",
+            "reviewedBy": 1
+
+        },
+        {
+            "id": 4,
+            "text": "What we must retain here is that the Quran has taken a pre-Islamic discriminatory custom that devalued women and reinstated it within a new framework that values women and grants them rights and obligations. By obliging husbands to offer their brides a gift of cash or kind at the conclusion of the marriage contract and specifying that she is and will remain the sole owner of such a gift, the Quran has radically changed the status of women from the owned property of fathers, brothers, uncles, husbands, and in-laws to dignified and independent legal entities with full rights to own property and to dispose of it as they pleased. And all of this was accomplished in an era of a deeply rooted patriarchal culture, a major victory for women’s rights. So, whatever was the value of this gift, high or low, it symbolized a new freedom and respect for women",
+            "surahId": 4,
+            "ayahId": 4,
+            "createdById": 1,
+            "createdTimestamp": "2012-04-23T19:27:43.511Z",
+            "updatedTimestamp": "2012-04-23T19:27:43.511Z",
+            "likeCount": 0,
+            "highlightText": "A pre-Islamic discriminatory custom that devalued women",
+            "tags": ["discriminatory", "women"],
+            "status": "Published",
+            "reviewedBy": 1
+
+        },
+        {
+            "id": 5,
+            "text": "What we must retain here is that the Quran has taken a pre-Islamic discriminatory custom that devalued women and reinstated it within a new framework that values women and grants them rights and obligations. By obliging husbands to offer their brides a gift of cash or kind at the conclusion of the marriage contract and specifying that she is and will remain the sole owner of such a gift, the Quran has radically changed the status of women from the owned property of fathers, brothers, uncles, husbands, and in-laws to dignified and independent legal entities with full rights to own property and to dispose of it as they pleased. And all of this was accomplished in an era of a deeply rooted patriarchal culture, a major victory for women’s rights. So, whatever was the value of this gift, high or low, it symbolized a new freedom and respect for women",
+            "surahId": 4,
+            "ayahId": 4,
+            "createdById": 1,
+            "createdTimestamp": "2012-04-23T19:27:43.511Z",
+            "updatedTimestamp": "2012-04-23T19:27:43.511Z",
+            "likeCount": 0,
+            "highlightText": "A pre-Islamic discriminatory custom that devalued women",
+            "tags": ["discriminatory", "women"],
+            "status": "Published",
+            "reviewedBy": 1
+
+        }
+
+    ],
+    "surahs":
+        [
+            {
+                "city_of_revelation": "Meccan",
+                "english_name": "Al-Faatiha",
+                "english_translation": "The Opening",
+                "name": "سُورَةُ ٱلْفَاتِحَةِ",
+                "no_of_ayah": 7,
+                "surah_no": 1
+            },
+            {
+                "city_of_revelation": "Medinan",
+                "english_name": "Al-Baqara",
+                "english_translation": "The Cow",
+                "name": "سورة البقرة",
+                "no_of_ayah": 286,
+                "surah_no": 2
+            },
+            {
+                "city_of_revelation": "Medinan",
+                "english_name": "Aal-i-Imraan",
+                "english_translation": "The Family of Imraan",
+                "name": "سورة ال عمران",
+                "no_of_ayah": 200,
+                "surah_no": 3
+            },
+            {
+                "city_of_revelation": "Medinan",
+                "english_name": "An-Nisaa",
+                "english_translation": "The Women",
+                "name": "سورة ٱلنساء",
+                "no_of_ayah": 176,
+                "surah_no": 4
+            },
+            {
+                "city_of_revelation": "Medinan",
+                "english_name": "Al-Maaida",
+                "english_translation": "The Table",
+                "name": "سورة المائدة",
+                "no_of_ayah": 120,
+                "surah_no": 5
+            },
+            {
+                "city_of_revelation": "Meccan",
+                "english_name": "Al-An'aam",
+                "english_translation": "The Cattle",
+                "name": "سورة الأنعام",
+                "no_of_ayah": 165,
+                "surah_no": 6
+            },
+            {
+                "city_of_revelation": "Meccan",
+                "english_name": "Al-A'raaf",
+                "english_translation": "The Heights",
+                "name": "سورة الأعراف",
+                "no_of_ayah": 206,
+                "surah_no": 7
+            }
+        ],
+    "Al-Fatihah": 
+        [
+            {
+                "id": 1, 
+                "text": "str",
+                "transliteration": "str",
+                "translation": "str"
+            },
+            {
+                "id": 2, 
+                "text": "str",
+                "transliteration": "str",
+                "translation": "str"
+            },
+            {
+                "id": 3, 
+                "text": "str",
+                "transliteration": "str",
+                "translation": "str"
+            },
+            {
+                "id": 4, 
+                "text": "str",
+                "transliteration": "str",
+                "translation": "str"
+            },
+            {
+                "id": 5, 
+                "text": "اِهۡدِنَا الصِّرَاطَ الۡمُسۡتَقِيۡمَۙ",
+                "transliteration": "Ihdinas-Siraatal-Mustaqeem",
+                "translation": "Guide us along the Straight Path"
+            },
+            {
+                "id": 6, 
+                "text": "str",
+                "transliteration": "str",
+                "translation": "str"
+            }
+        ],
+"reflectionsNew":[
+    {
+        "ayah": {
+         "id" : 20,
+         "surah_name" : "AL Fatihah",
+         "reflections": [{
+             "id": 1,
+             "text": "What a beautiful connection between two surahs —at the end of Surah Al-Fatiha, we ask Allah for guidance: “Guide us to the straight path…” And then, at the very beginning of Surah Al-Baqarah, Allah answers that prayer by saying: “This is the Book in which there is no doubt—a guidance for those who are mindful of Allah.” SubhanAllah! He is showing us clearly that the people who are truly guided are those who have the qualities of the righteous (the muttaqeen). Allah says about them: “They are the ones who are truly guided by their Lord, and they are the ones who will be successful.",
+             "surahId": 1,
+             "ayahId": 6,
+             "createdById": 1,
+             "createdTimestamp": "2012-04-23T18:25:43.511Z",
+             "updatedTimestamp": "2012-04-23T18:25:43.511Z",
+             "likeCount": 0,
+             "highlightText": "What a beautiful connection between two surahs.",
+             "tags": ["connection", "straight"],
+             "status": "Published",
+             "reviewedBy": {
+                 "id":30,
+                 "username": "revierSha"
+             }
+         },
+         {
+             "id": 2,
+             "text": "What a beautiful connection between two surahs —at the end of Surah Al-Fatiha, we ask Allah for guidance: “Guide us to the straight path…” And then, at the very beginning of Surah Al-Baqarah, Allah answers that prayer by saying: “This is the Book in which there is no doubt—a guidance for those who are mindful of Allah.” SubhanAllah! He is showing us clearly that the people who are truly guided are those who have the qualities of the righteous (the muttaqeen). Allah says about them: “They are the ones who are truly guided by their Lord, and they are the ones who will be successful.",
+             "surahId": 1,
+             "ayahId": 6,
+             "createdById": 1,
+             "createdTimestamp": "2012-04-23T18:25:43.511Z",
+             "updatedTimestamp": "2012-04-23T18:25:43.511Z",
+             "likeCount": 0,
+             "highlightText": "What a beautiful connection between two surahs.",
+             "tags": ["connection", "straight"],
+             "status": "Published",
+             "reviewedBy": {
+                 "id":30,
+                 "username": "revierSha"
+             }
+         }
+         ]
+        }
+         
+     }
+
+]
+}

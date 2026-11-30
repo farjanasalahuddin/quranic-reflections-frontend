@@ -1,0 +1,171 @@
+ion-card {
+    --background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    --color: var(--app-text);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+swiper-container{
+    --swiper-navigation-size: 16px;
+    --swiper-navigation-top-offset: 50%;
+    --swiper-navigation-sides-offset: 20px;
+    --swiper-navigation-color: var(--ion-color-tertiary) !important;
+    --swiper-pagination-color: var(--ion-color-tertiary);
+    --swiper-pagination-left: auto;
+    --swiper-pagination-right: 8px;
+    --swiper-pagination-bottom: 8px;
+    --swiper-pagination-top: auto;
+    --swiper-pagination-fraction-color: inherit;
+    --swiper-pagination-progressbar-bg-color: rgba(0, 0, 0, 0.25);
+    --swiper-pagination-progressbar-size: 4px;
+    --swiper-pagination-bullet-size: 8px;
+    --swiper-pagination-bullet-width: 8px;
+    --swiper-pagination-bullet-height: 8px;
+    --swiper-pagination-bullet-inactive-color: #AAA !important;
+    --swiper-pagination-bullet-inactive-opacity: 0.8;
+    --swiper-pagination-bullet-opacity: 1;
+    --swiper-pagination-bullet-horizontal-gap: 4px;
+    --swiper-pagination-bullet-vertical-gap: 6px;
+}
+
+.noto-naskh-arabic {
+    font-family: "Noto Naskh Arabic", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.noto-sans-arabic {
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+}
+
+.noto-sans {
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+}
+
+.fsize-11 {
+    font-size: 1.1rem;
+}
+
+.surah-name{
+    color: #aaa !important;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.arabic-verse {
+    line-height: 2;
+}
+
+.eng-transliteration {
+    line-height: 1.5;
+}
+
+.eng-translation {
+    line-height: 1.5;
+}
+
+.add-btn {
+    // --border-radius: 50%;
+    --border-width: 1px;
+    // width: 40px;
+    height: 40px;
+    --padding-start: 20px;
+    --padding-end: 20px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.reflection-section {
+    border-top-style: solid;
+    border-top-width: 0.1px;
+    border-color: #777;
+}
+
+.single-reflection {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: rgba(240, 166, 60, 0.06);
+    border-left: 2px solid var(--ion-color-warning);
+}
+
+.action-icon {
+    font-size: 24px;
+}
+
+
+hr {
+    display: block;
+    height: 0.1px;
+    border: 0;
+    border-top: 1px solid #777;
+    margin: 1em 0;
+    padding: 0;
+}
+
+@media screen and (min-width: 60em) {
+    .ph575-l {
+        padding-left: 7rem;
+        padding-right: 7rem;
+    }
+}
+
+@media screen and (min-width: 30em) and (max-width: 60em) {
+    .ph575-m {
+        padding-left: 7rem;
+        padding-right: 7rem;
+    }
+
+    swiper-container{
+        --swiper-navigation-sides-offset: 0px;
+    }
+}
+
+swiper-container,
+swiper {
+  width: 100%;
+  max-width: 100%;
+}
+
+swiper-slide {
+  width: 100%;
+  overflow: hidden;
+}
+
+.single-reflection {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+}
+
+.reflection-avatar {
+    flex-shrink: 0;
+    margin-top: 2px;   // lines the avatar up with the username baseline
+}
+
+.reflection-body {
+    flex: 1;
+    min-width: 0;      // lets long words wrap instead of pushing the column wider
+}
+

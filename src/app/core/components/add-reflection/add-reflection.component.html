@@ -1,0 +1,63 @@
+<div>
+    <ion-textarea
+      label="Add Your Reflection"
+      labelPlacement="floating"
+      placeholder="Type your reflection here ..."
+      [counter]="true"
+      maxlength="1000"
+      [autoGrow]="true"
+      [(ngModel)]="newReflectionText"
+    >
+    </ion-textarea>
+</div>
+
+
+<div class="flex lh-copy mv3">
+  <div class="preview w-50 mr3">
+    <ion-text class="tl title">
+        Preview Text
+    </ion-text>
+    <br>
+    <ion-text class="moon-gray">
+      {{ highlightText }}
+    </ion-text>
+  </div>
+  <div class="w-50 ml3">
+    <ion-text class="tl title">
+      Move the slider to select your preview text
+    </ion-text>
+    <br>
+    <ion-range color="tertiary" [min]="0" [max]="newReflectionText.length" step="1" [disabled]="!newReflectionText || newReflectionText.length < 120" [(ngModel)]="highlightStart">
+    </ion-range>
+  </div>
+</div>
+
+<div class="tag-container">
+  <ion-text class="tl title">
+    Tags
+  </ion-text>
+  <ion-text class="moon-gray">
+    (maximum 5 tags)
+  </ion-text>
+  <br>
+
+  <!-- Existing tags -->
+  <div class="tags mv2">
+
+          <!-- Input -->
+    <ion-input fill="outline" [(ngModel)]="tagInput" (keydown)="handleKeyDown($event)" placeholder="Add tag"></ion-input>
+    <p>
+      <span *ngFor="let tag of tags; let i = index" class="tag">
+        <ion-chip style="opacity: 1;">
+          <ion-label>{{ tag }}</ion-label>
+          <ion-icon name="close" (click)="removeTag(i)"></ion-icon>
+        </ion-chip>
+      </span>
+    </p>
+
+  </div>
+
+  <ion-button shape="round" color="tertiary" slot="end" [disabled]="newReflectionText ==''" (click)="add_reflection()">Post</ion-button>
+
+
+</div>

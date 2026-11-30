@@ -1,0 +1,71 @@
+<ion-card class="pa3">
+      <ion-card-header class="mh3 ph5-l ph4-m ph2">
+        <!-- <ion-card-title class="tc f3 normal mv3 noto-naskh-arabic">وَلَهُ الۡجَوَارِ الۡمُنۡشَئٰتُ فِى الۡبَحۡرِ كَالۡاَعۡلَامِ​</ion-card-title> -->
+        <ion-card-subtitle class="pv4 tr surah-name"> Surah {{ayah.surah?.english_name}} {{ayah.surah_id}}:{{ayah.ayah_id}} </ion-card-subtitle>
+
+        <ion-card-title class="arabic-verse tr f3-l f4-m f6 normal mv1 noto-naskh-arabic">{{ayah.arabic_text | removeLeadingBismillah:ayah.surah_id:ayah.ayah_id}}</ion-card-title>
+        <!-- <ion-card-subtitle class="tl surah-name">Transliteration</ion-card-subtitle>
+        <ion-card-title class="eng-transliteration noto-sans fw4 fsize-11 tl normal"> {{ayah.english_transliteration}}</ion-card-title> -->
+        <br>
+        <!-- <ion-card-subtitle class="tl surah-name">Translation</ion-card-subtitle> -->
+        <ion-card-title class="eng-translation noto-sans fw3 f5-l f6-m f6 tl normal"> {{ayah.english_translation}}</ion-card-title>
+      </ion-card-header>
+
+      <div class="mv1 mh3 ph5-l ph4-m ph2">
+        <ion-button shape="round" size="small" color="tertiary" fill="outline" class="add-btn pointer grow dim" (click)="toggle_add_reflection()">
+          <ion-icon slot="start" name="{{reflectionToggleIcon}}"></ion-icon>
+          {{reflectionToggleText}}
+        </ion-button>
+
+        <ion-button shape="round" size="small" color="tertiary" fill="outline" class="add-btn pointer grow dim" (click)="show_insights(ayah.surah_id, ayah.surah?.english_name, ayah.ayah_id, ayah.arabic_text, ayah.english_translation)">
+          <ion-icon slot="start" name="color-wand-outline"></ion-icon>
+          Verse Insights
+        </ion-button>
+
+        <div class="pa2" [@slideIn] *ngIf="showReflectionTextArea">
+          <app-add-reflection [ayah]="ayah"></app-add-reflection>
+        </div>
+      </div>
+
+      <ion-card-content>
+        <swiper-container
+        (swiperslidechange)="onSlideChange($event)"
+        [loop] = "false"
+        [pagination] = "true"
+        [navigation] = "true">
+          <swiper-slide *ngFor="let reflection of ayah.reflections" class="ph5-l ph3-m ph2 pt2 pb4">
+          <!-- <hr> -->
+            <div class="single-reflection">
+              <app-avatar class="reflection-avatar" [name]="reflection.author.username" [src]="reflection.author.profile_picture" [size]="40"></app-avatar>
+
+              <div class="reflection-body">
+                <ion-card-subtitle class="tl b f6">@{{ reflection.author.username }}</ion-card-subtitle>
+                <p>
+                  <ion-card-title class="reflection-text f4 lh-title">
+                    <!-- {{ expandedReflection === reflection.id 
+                      ? reflection.reflection 
+                      : reflection.highlight_text }} -->
+                      {{reflection.reflection}}
+                  <span *ngIf="reflection.reflection.length > 120" class="underline-hover pointer link" (click)="toggle_reflection(reflection.id);">
+                    {{ expandedReflection === reflection.id ? ' less' : '...more' }}
+                  </span>
+                </ion-card-title>
+                </p>
+                <div class="flex">
+                  <div class="pt3 pb1 tl w-50" >
+                    <ion-icon [name]="reflection.liked_by_me ? 'heart' : 'heart-outline'" color="tertiary" class="action-icon pr1 pointer grow dim" (click)="like_reflection(reflection.liked_by_me, reflection.ayah_id, reflection.surah_id, reflection.id)"></ion-icon>
+                    <ion-icon [name]="copiedReflectionId === reflection.id ? 'checkmark-outline' : 'share-social-outline'" color="tertiary" class="action-icon ph2 pointer grow dim" (click)="share_reflection(reflection.id)"></ion-icon>
+                    @if (reflection.author.id == (currentUserUUID$ | async)) {
+                      <ion-icon name="trash-outline" color="tertiary" class="action-icon ph2 pointer grow dim" (click)="delete_reflection(reflection.ayah_id, reflection.surah_id, reflection.id)"></ion-icon>
+                    }
+                    @if (reflection.author.id !== (currentUserUUID$ | async)) {
+                      <ion-icon name="flag-outline" color="tertiary" class="action-icon ph2 pointer grow dim" (click)="report_reflection(reflection.ayah_id, reflection.surah_id, reflection.id)"></ion-icon>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+      </swiper-container>
+      </ion-card-content>
+</ion-card>

@@ -1,0 +1,64 @@
+<ion-img class="w-20 center mt5-l mt6 mb3" src="../../../../assets/images/qun-logo-bronze.png"></ion-img>
+<ion-text class="center tc">
+    <h1 class="f3">Register</h1>
+    <p class="f6">Please enter your details to create a new account</p>
+</ion-text>
+@if (registrationError$ | async; as error) {
+    <div class="error-message f6 center tc red pa2">
+    {{ error }}
+    </div>
+}
+@if (usernameExists) {
+    <div class="error-message f6 center tc red pa2">
+        Username already exists
+    </div>
+}
+@if (emailExists) {
+    <div class="error-message f6 center tc red pa2">
+        Email already exists
+    </div>
+}
+<div class="mv3 w-80 center">
+    <div class="flex">
+        <ion-input class="mr1" label="First Name" fill="outline" labelPlacement="floating" placeholder="First Name" [(ngModel)]="fname"></ion-input>
+        <ion-input class="ml1" label="Last Name" fill="outline" labelPlacement="floating" placeholder="Last Name" [(ngModel)]="lname"></ion-input>
+    </div>
+    <ion-input class="mv2" label="Email" fill="outline" labelPlacement="floating" placeholder="Email" email [(ngModel)]="email" #emailField="ngModel" (ionBlur)="checkEmail()"></ion-input>
+    <!-- <ion-input class="mv2" label="Username" fill="outline" labelPlacement="floating" placeholder="Username" [(ngModel)]="username"></ion-input>
+    <ion-input class="mv2" label="Password" labelPlacement="floating" fill="outline" type="password" [(ngModel)]="newpass"></ion-input> -->
+    <div class="flex mv2">
+        <ion-input class="mr1" label="Username" fill="outline" labelPlacement="floating" placeholder="Username" [(ngModel)]="username" (ionInput)="checkUsername()"></ion-input>
+        <ion-input class="ml1" label="Password" fill="outline" labelPlacement="floating" placeholder="Password" type="password" [(ngModel)]="newpass"></ion-input>
+    </div>
+    <div class="flex mv2">
+        <!-- <ion-input class="mr1" label="Gender" fill="outline" labelPlacement="floating" placeholder="Gender" [(ngModel)]="gender"></ion-input> -->
+        <ion-select aria-label="Gender" interface="popover" fill="outline" placeholder="Gender" [(ngModel)]="gender">
+            <ion-select-option value="male">Male</ion-select-option>
+            <ion-select-option value="female">Female</ion-select-option>
+        </ion-select>
+        <!-- <ion-input class="ml1" label="Date of Birth" fill="outline" labelPlacement="floating" placeholder="DOB" [(ngModel)]="dob"></ion-input> -->
+        <ion-input class="ml1" type="date" [max]="maxDate" label="Date of Birth" fill="outline" labelPlacement="floating" [(ngModel)]="dob">
+      </ion-input>
+    </div>
+    <div class="flex mv2">
+        <ion-select class="country-code-selection" interface="modal" aria-label="Code" fill="outline" placeholder="🌍" [(ngModel)]="country_code">
+            <ion-select-option *ngFor="let country of countries" [value]="country.phoneCode">
+                {{ country.flag }} ({{ country.phoneCode }}) &nbsp; {{ country.name }}
+            </ion-select-option>
+        </ion-select>
+        <ion-input class="ml1 country-code-display" label="Prefix" fill="outline" labelPlacement="floating" placeholder="+" [(ngModel)]="country_code" disabled></ion-input>
+        <ion-input class="mr1 ml1" label="Mobile Number" fill="outline" labelPlacement="floating" placeholder="Mobile Number" [(ngModel)]="phone"></ion-input>
+        <!-- <ion-input class="ml1" label="Country" fill="outline" labelPlacement="floating" placeholder="Country" [(ngModel)]="country"></ion-input> -->
+        <ion-select class="country-select" interface="popover" fill="outline" label="Country" labelPlacement="floating" placeholder="Country" [(ngModel)]="country">
+            <ion-select-option *ngFor="let country of countries" [value]="country.name">
+                {{ country.flag }} &nbsp; {{ country.name }}
+            </ion-select-option>
+        </ion-select>
+    </div>
+</div>
+<ion-button color="tertiary" class="w-80 center" expand="block" (click)="register()" [disabled]="isRegisterFormIncomplete || emailField.invalid || usernameExists || emailExists">Register</ion-button>
+<div class="mv4 w-80 center flex">
+    <ion-note class="f6">Already registered?
+      <a class="link pointer underline-hover" (click)="selectLogin()">Login to your Account</a>
+    </ion-note>
+</div>

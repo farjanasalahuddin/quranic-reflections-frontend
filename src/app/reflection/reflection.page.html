@@ -1,0 +1,18 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true" color="primary">
+  <ng-container *ngIf="storeUpdatedAyahs$ | async as ayahs">
+    <div *ngIf="ayahs.length > 0">
+        <!----------------------------------- Ayah Cards ----------------------------------->
+        <div class="mt-7">
+          <div id="container" class="w-90 center">
+          <!-- <div id="container" class="w-70"> PROBLEM HERE there was w-90 center on chatOpen --> 
+            <div *ngFor="let ayah of ayahs">
+              <app-ayah-card [ayah]="ayah" ></app-ayah-card>
+            </div>
+          </div>
+        </div>
+        <!----------------------------------- Ayah Cards ----------------------------------->
+    </div>
+  </ng-container>
+</ion-content>

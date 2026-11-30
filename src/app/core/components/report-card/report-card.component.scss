@@ -1,0 +1,152 @@
+ion-card {
+    --background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    --color: var(--app-text);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.noto-naskh-arabic {
+    font-family: "Noto Naskh Arabic", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.noto-sans-arabic {
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+}
+
+.noto-sans {
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+}
+
+hr {
+    display: block;
+    height: 0.1px;
+    border: 0;
+    border-top: 1px solid #777;
+    margin: 1em 0;
+    padding: 0;
+}
+
+.section-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+}
+
+.reflection-author {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--app-text-muted);
+    margin: 0.5rem 0 0.4rem;
+}
+
+.reflection-text {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--app-text);
+    white-space: pre-wrap;
+}
+
+.report-notes {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: rgba(240, 166, 60, 0.06);
+    border-left: 2px solid var(--ion-color-warning);
+
+    ul {
+        margin: 0.4rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.9rem;
+        color: var(--app-text);
+    }
+}
+
+.ayah-reference {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 2px solid rgba(212, 170, 110, 0.5);
+}
+
+.ayah-arabic {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--app-text-muted);
+    margin: 0.5rem 0 0.25rem;
+}
+
+.ayah-translation {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--app-text-muted);
+    margin: 0;
+}
+
+.single-reflection {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+}
+
+.reflection-avatar {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.reflection-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--app-divider);
+}
+
+
+
+@media screen and (min-width: 60em) {
+    .ph575-l {
+        padding-left: 7rem;
+        padding-right: 7rem;
+    }
+}
+
+@media screen and (min-width: 30em) and (max-width: 60em) {
+    .ph575-m {
+        padding-left: 7rem;
+        padding-right: 7rem;
+    }
+}
+

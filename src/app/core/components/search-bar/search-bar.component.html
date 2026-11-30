@@ -1,0 +1,60 @@
+<div id="search-bar" class="center br4 ph3 v-mid f5 white-80">
+    <ion-icon name="search-outline" id="search-bar-icon" class="pt2 pr2 fl"></ion-icon>
+    <ion-input
+      type="text"
+      placeholder="Search Anything"
+      [(ngModel)]="searchText"
+      [clearInput]="true"
+      class="pointer"
+      (keyup.enter)="performSearch()"
+    ></ion-input>
+    <div class="pb2" *ngIf="searchBarExpanded">
+      <div id="searchRegular" [hidden]="searchBarStatus != 'regular'">
+        <div class="flex pt4">
+          <ion-button 
+              shape="round"
+              size="small"
+              color="light"
+              class="querymode-btn"
+              fill="{{queryMode === 'reflectionSearch' ? 'solid' : 'outline'}}"
+              (click)="toggleSearchOptions('reflectionSearch')">
+              Search Reflections
+          </ion-button>
+          <ion-button 
+              shape="round"
+              size="small"
+              color="light"
+              class="querymode-btn"
+              fill="{{queryMode === 'ayahSearch' ? 'solid' : 'outline'}}"
+              (click)="toggleSearchOptions('ayahSearch')">
+              Search Verses
+          </ion-button>
+        </div>
+          <p class="f6">Try searching for Surah, Verses or Keywords</p>
+          <ion-item-divider class="pointer">
+            <ion-label class="search-label"> Al Fatiha 6 </ion-label>
+          </ion-item-divider>
+          <hr class="bg-white-20 ma0">
+          <ion-item-divider class="pointer">
+            <ion-label class="search-label"> Olive </ion-label>
+          </ion-item-divider>
+          <hr class="bg-white-20 ma0">
+          <ion-item-divider class="pointer">
+            <ion-label class="search-label"> Surah Baqara </ion-label>
+          </ion-item-divider>
+      </div>
+      <!-- {{allSurahsLoading$ | async}} -->
+      <div id="searchSurahs" [hidden]="searchBarStatus != 'surahs'">
+        <div *ngFor="let surah of allSurahs$ | async">
+            <ion-item-divider class="pointer" (click)="getSurah(surah.sura_no)">
+              <ion-label class="search-label"> {{surah.english_name}}<span class="tr absolute right-1">{{surah.name}}</span> </ion-label>
+            </ion-item-divider>
+            <hr class="bg-white-20 ma0">
+        </div>
+      </div>
+      <div class="ion-activatable ripple-parent rounded-rectangle mh3 mv4 pointer grow" (click)="findSurahs()">
+        {{searchInstructions}}
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<ion-header class="ion-no-border">
+  <!-- <ion-toolbar class="flex overflow-visible">
+    <ion-title class="fl w-20">
+      Quranic Reflections
+    </ion-title>
+    <app-search-bar class="fl w-60 center"></app-search-bar>
+    <ion-title class="fl w-20 tr">
+      User
+    </ion-title>
+  </ion-toolbar> -->
+
+  <ion-toolbar class="flex overflow-visible">
+    <ion-title class="fl w-50">
+      <a href="/">
+        <img src="../../assets/images/qun-logo-bronze.png" alt="logo" class="header-logo"/>
+      </a>
+      <!-- Quranic Reflections -->
+    </ion-title>
+    <ion-buttons slot="end" class="h-100">
+      @if (currentUser$ | async; as user) {
+        <ion-button (click)="goToUserProfile()" class="h-100 bl ph1">
+          <ion-icon name="person-circle-outline" class="pr1"></ion-icon>
+          Welcome, {{ user.first_name }}
+        </ion-button>
+        <ion-button (click)="logout()" class="h-100 bl ph1">
+          <ion-icon name="log-out-outline" class="pr1"></ion-icon>
+          Logout
+        </ion-button>
+      } @else {
+        <ion-button (click)="openLoginModal()" class="h-100 bl ph1">
+          <ion-icon name="person-circle-outline" class="pr1"></ion-icon>
+          Login
+        </ion-button>
+      }
+    </ion-buttons>
+
+    <!-- <ion-title class="fr w-50 tr" (click)="openLoginModal()">
+      Login
+    </ion-title> -->
+  </ion-toolbar>
+  <app-search-bar #searchBar class="relative center z-999" [searchBarExpanded]="searchBarExtended"></app-search-bar>
+</ion-header>

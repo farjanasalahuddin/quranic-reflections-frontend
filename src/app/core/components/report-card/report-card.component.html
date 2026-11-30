@@ -1,0 +1,86 @@
+<ion-card class="pa3">
+
+      <ion-card-content class="ph4-l ph3-m ph2">
+        <div class="single-reflection">
+           <app-avatar
+              class="reflection-avatar"
+              [name]="report.reflection.author?.username ?? ''"
+              [src]="report.reflection.author?.profile_picture"
+              [size]="40">
+            </app-avatar>
+            <div class="reflection-body">
+                <ion-card-subtitle class="tl b f6 mb2">
+                  @{{ report.reflection.author?.username ?? report.reflection.created_by_id }}
+                </ion-card-subtitle>
+
+                <ion-card-title class="reflection-text f5 lh-title noto-sans fw3 tl normal mb3">
+                  {{ report.reflection.reflection }}
+                </ion-card-title>
+
+                 <!-- Reporter notes -->
+                @if (report.notes?.length) {
+                  <div class="report-notes">
+                    <span class="section-label">Notes/Reasons</span>
+                    <ul>
+                      @for (note of report.notes; track note) {
+                        <li>{{ note }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+
+                <!-- Ayah, for reference -->
+                @if (report.reflection.surah_id) {
+                  <div class="ayah-reference">
+                    <span class="section-label">
+                      Reflection on · {{ report.ayah?.surah_name || 'Surah' }} {{ report.reflection.surah_id }}:{{ report.reflection.ayah_id }}
+                    </span>
+
+                    @if (report.ayah?.arabic_text) {
+                      <p class="ayah-arabic" dir="rtl" lang="ar">
+                        {{ report.ayah!.arabic_text! | removeLeadingBismillah:report.reflection.surah_id:report.reflection.ayah_id }}
+                      </p>
+                      <p class="ayah-translation">{{ report.ayah?.eng_translation }}</p>
+                    } @else {
+                      <ion-skeleton-text animated style="width: 70%; margin: 0.75rem 0 0 auto;"></ion-skeleton-text>
+                      <ion-skeleton-text animated style="width: 90%; margin-top: 0.5rem;"></ion-skeleton-text>
+                    }
+                  </div>
+                }
+
+                <!-- Actions -->
+                <div class="actions mv3">
+                  @if (queue === 'reported') {
+                    <ion-button shape="round" color="tertiary" size="small" fill="outline" (click)="moderate('published')">
+                    <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+                    Keep Reflection
+                    </ion-button>
+                    <ion-button class="ph2" shape="round" color="danger" size="small" fill="outline" (click)="moderate('hidden')">
+                      <ion-icon slot="start" name="close-outline"></ion-icon>
+                      Remove Reflection
+                    </ion-button>
+                  } @else {
+                    <ion-button shape="round" color="success" size="small" fill="outline" (click)="moderate('published')">
+                    <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+                    Publish Reflection
+                    </ion-button>
+                    <ion-button class="ph2" shape="round" color="danger" size="small" fill="outline" (click)="moderate('hidden')">
+                      <ion-icon slot="start" name="close-outline"></ion-icon>
+                      Reject Reflection
+                    </ion-button>
+                    }
+                </div>
+             </div> 
+        </div>
+          <!-- <div class="actions mv3">
+            <ion-button shape="round" color="success" size="small" fill="outline">
+              <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+              Publish Reflection
+            </ion-button>
+            <ion-button class="ph2" shape="round" color="danger" size="small" fill="outline">
+              <ion-icon slot="start" name="close-outline"></ion-icon>
+              Reject Reflection
+            </ion-button>
+          </div> -->
+      </ion-card-content>
+</ion-card>

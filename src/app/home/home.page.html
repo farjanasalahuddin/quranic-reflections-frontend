@@ -1,0 +1,119 @@
+<app-header></app-header>
+
+<!-- <ion-content [fullscreen]="true" color="primary"> -->
+<ion-content [fullscreen]="true" class="gradient-bg">
+
+      <!-- {{ loading$ | async}} -->
+
+        <!-- {{ selectedSurahId }} -->
+
+        <!-- <div class="ma2 bw1 b--white" (click)="test_store()">test</div> -->
+  <div class="page-layout h-100">
+    <div class="main-content" [class.chat-open]="chatOpen">
+        <ng-container *ngIf="storeQuery$ | async as query">
+          @if (query.queryMode !=='surah') {
+              <header class="page-heading" [class]="chatOpen ? 'w-100 w-90-l center' : 'w-90 w-80-l center'">
+                  <p>What people are taking from each verse</p>
+                  <h1>Explore Reflections</h1>
+              </header>
+          }
+          <div [ngSwitch]="query.queryMode" [class]="chatOpen ? 'w-100 w-90-l center' : 'w-90 w-80-l center'">
+            <div *ngSwitchCase="'reflectionSearch'">
+              <ion-chip [disabled]="true" class="query-info-chips">Search by Reflection</ion-chip>
+              <ion-chip [disabled]="true" class="query-info-chips">Keyword: {{query.filterText}}</ion-chip>
+            </div>
+          
+            <div *ngSwitchCase="'ayahSearch'">
+              <ion-chip [disabled]="true" style="opacity: 0.7;">Search by Verses</ion-chip>
+              <ion-chip [disabled]="true" style="opacity: 0.7;">Keyword: {{query.filterText}}</ion-chip>
+            </div>
+          
+            <div *ngSwitchCase="'surah'" >
+              <div *ngIf="storeUpdatedAyahs$ | async as ayahs">
+                <!-- <ion-title *ngIf="ayahs.length > 0" color="tertiary" class="tc pb3 fw3" size="large">
+                  Surah {{ ayahs[0].surah?.english_name || 'Unknown Surah'}}
+                </ion-title> -->
+                <div *ngIf="ayahs[0]?.surah as surah" class="surah-header">
+                    <p class="surah-meta">{{ surah.city_of_revelation }} · {{ surah.no_of_ayah }} Ayahs</p>
+                    <h1 class="surah-name-ar" dir="rtl" lang="ar">{{ surah.name }}</h1>
+                    <h2 class="surah-name-en">{{ surah.english_name }}</h2>
+                    <p class="surah-translation">{{ surah.english_translation }}</p>
+
+                    <div *ngIf="ayahs[0].ayah_id === 1 && ayahs[0].surah_id !== 1 && ayahs[0].surah_id !== 9"
+                      class="bismillah" dir="rtl" lang="ar">
+                    بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                    </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngSwitchDefault>
+              <ion-chip [disabled]="true" class="query-info-chips">Homepage</ion-chip>
+              <ion-chip [disabled]="true" class="query-info-chips">Latest Reflections</ion-chip>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="storeUpdatedAyahs$ | async as ayahs">
+
+          <div *ngIf="ayahs.length > 0; else noResults">
+              
+              <!----------------------------------- Ayah Cards ----------------------------------->
+              <div class="mt-7">
+                <div id="container" [class]="chatOpen ? 'w-100 w-90-l center' : 'w-90 w-80-l center'">
+                <!-- <div id="container" class="w-70"> PROBLEM HERE there was w-90 center on chatOpen --> 
+                  <div *ngFor="let ayah of ayahs; trackBy: trackAyah">
+                    <app-ayah-card [ayah]="ayah" ></app-ayah-card>
+                  </div>
+                </div>
+              </div>
+              <!----------------------------------- Ayah Cards ----------------------------------->
+          
+
+              <!----------------------------------- Pagination ----------------------------------->
+              <div class="flex justify-center items-center mt3">
+                <!-- Previous -->
+                <ion-button fill="clear" (click)="prevPage()" [disabled]="page === 1">
+                  <ion-icon name="chevron-back-outline" size="large" color="tertiary" class="pr1 pointer grow dim"></ion-icon>
+                </ion-button>
+              
+                <!-- Page Numbers -->
+                <ng-container *ngFor="let p of pages$ | async">
+                  <ion-button
+                      *ngIf="p !== '...'"
+                      fill="{{p === page ? 'solid' : 'outline'}}"
+                      size="small"
+                      (click)="goToPage(p)"
+                      color="tertiary"
+                      class="circle-btn">
+                      {{p}}
+                  </ion-button>
+
+                  <!-- Ellipsis -->
+                <span *ngIf="p === '...'" class="mh2">...</span>
+                </ng-container>
+              
+                <!-- Next -->
+                <ion-button fill="clear" (click)="nextPage()" [disabled]="page === (totalPages$ | async)">
+                  <ion-icon name="chevron-forward-outline" size="large" color="tertiary" class="pr1 pointer grow dim"></ion-icon>
+                </ion-button>
+              </div>
+              <!----------------------------------- Pagination ----------------------------------->
+          </div>
+
+          <ng-template #noResults>
+            <div class="tc gray">No results found</div>
+          </ng-template>
+
+        </ng-container>
+    </div>
+
+
+    <!-- Chat Drawer -->
+    <div class="chat-drawer">
+      <app-ai-chat [(chatOpen)]="chatOpen"></app-ai-chat>
+    </div>
+
+  </div>
+
+</ion-content>

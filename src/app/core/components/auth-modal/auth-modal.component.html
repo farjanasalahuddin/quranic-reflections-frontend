@@ -1,0 +1,23 @@
+<ion-content color="secondary" class="">
+  <div id="auth-bg" class="w-50-l fl db-l dn h-100 z-999 relative">
+
+  </div>
+  <div class="w-50-l w-100 fl h-100 relative" id="auth-forms">
+      <div [@slideIn] *ngIf="authModalState == 'login'">
+         <app-login></app-login>
+      </div>
+
+      <div [@slideIn] *ngIf="authModalState == 'register'">
+          <app-register></app-register>
+      </div>
+
+      <div [@slideIn] *ngIf="authModalState == 'forgotPassword'">
+          <app-forgot-password></app-forgot-password>
+      </div>
+
+      <div [@slideIn] *ngIf="authModalState == 'resetPassword'">
+        <app-reset-password></app-reset-password>
+    </div>
+  </div>
+
+</ion-content>
